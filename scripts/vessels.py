@@ -1,7 +1,7 @@
 """Collect the positions of lifeboats, Border Force, coastguard and navy vessels in the Dover Strait.
 
 Runs from .github/workflows/vessels.yml every 15 minutes. Listens to aisstream.io's free live AIS feed for a
-couple of minutes, keeps only rescue and government vessels, and writes vessels.json for the map.
+couple of minutes, keeps only rescue and government vessels, and writes data/vessels.json for the map.
 Needs the AISSTREAM_KEY secret (free: sign in at aisstream.io with GitHub, then make an API key);
 without it the script does nothing.
 
@@ -23,7 +23,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "vessels.json"
+OUT = ROOT / "data" / "vessels.json"
 URL = "wss://stream.aisstream.io/v0/stream"
 BOX = [[50.30, 0.00], [51.60, 2.70]]   # Beachy Head to Dunkirk, Le Touquet to North Foreland
 SOLENT = [[50.70, -1.45], [50.90, -0.95]]   # Portsmouth Harbour and the eastern Solent, for the Gosport lifeboats

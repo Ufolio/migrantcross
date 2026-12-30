@@ -48,5 +48,5 @@ const rows = list.map(c => {
 });
 rows.sort((a, b) => a[3] - b[3]);   // biggest first, so they win the space on the map
 
-fs.writeFileSync(path.join(root, "towns.json"), "[\n" + rows.map(r => JSON.stringify(r)).join(",\n") + "\n]\n");
+fs.writeFileSync(path.join(root, "data", "towns.json"), "[\n" + rows.map(r => JSON.stringify(r)).join(",\n") + "\n]\n");
 console.log(rows.length + " towns written; by rank:", [1, 2, 3, 4, 5].map(k => rows.filter(r => r[3] === k).length).join(" / "));

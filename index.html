@@ -10,7 +10,7 @@ function ccTheme(t){var r=document.documentElement;if(t==="auto")r.removeAttribu
   var c=t==="auto"?null:(t==="light"?"#F2F2F7":"#000000");document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){if(!m.dataset.c)m.dataset.c=m.content;m.content=c||m.dataset.c;});}
 try{var t=localStorage.getItem("cc-theme");ccTheme(t==="light"||t==="auto"?t:"dark")}catch(e){ccTheme("dark")}</script>
 <script>/* the figures start downloading straight away, while the rest of the page loads */
-try{window.__data=fetch("data.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()});window.__data.catch(function(){})}catch(e){}</script>
+try{window.__data=fetch("data/data.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()});window.__data.catch(function(){})}catch(e){}</script>
 <link rel="preload" href="vendor/leaflet/leaflet.js" as="script">
 <link rel="preload" href="vendor/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/inter-tight/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@ try{window.__data=fetch("data.json",{cache:"no-cache"}).then(function(r){if(!r.o
 {"@context": "https://schema.org", "@type": "WebSite", "name": "Channel Crossings", "alternateName": "Channel Crossings Tracker", "url": "https://channelcrossings.world/", "inLanguage": "en-GB"}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Organization", "name": "Channel Crossings", "url": "https://channelcrossings.world/", "logo": "https://channelcrossings.world/icon-512.png"}
+{"@context": "https://schema.org", "@type": "Organization", "name": "Channel Crossings", "url": "https://channelcrossings.world/", "logo": "https://channelcrossings.world/images/icon-512.png"}
 </script>
 <script type="application/ld+json">
 {
@@ -2143,7 +2143,7 @@ button.chip[aria-expanded="true"]{background:var(--fill2)}
     L.svgOverlay(map, AREA, {interactive:false}).addTo(LM);
     vesselLayer = L.layerGroup().addTo(LM);
     // the extra town names, added biggest first after the ones in the page, once the page has settled
-    whenIdle(() => getJSON("towns.json").then(a => {
+    whenIdle(() => getJSON("data/towns.json").then(a => {
       const extra = a.map(([name, lat, lon, rank]) => ({name, lat, lon, rank}));
       places = places.concat(extra).sort((x, y) => x.rank - y.rank);   // a stable sort: the page's own towns stay ahead within each rank
       placeTowns();
@@ -2186,7 +2186,7 @@ button.chip[aria-expanded="true"]{background:var(--fill2)}
     vesselsAt = Date.now();
     if(!vesselLayer) return;
     let a;
-    try{ a = (await getJSON("vessels.json")).vessels || []; }catch(e){ return; }
+    try{ a = (await getJSON("data/vessels.json")).vessels || []; }catch(e){ return; }
     vesselLayer.clearLayers();
     const shown = [];
     const clean = t => String(t).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
@@ -2932,11 +2932,11 @@ button.chip[aria-expanded="true"]{background:var(--fill2)}
   async function checkStatus(){
     statusAt = Date.now();
     try{
-      const st = await getJSON("status.json");
+      const st = await getJSON("data/status.json");
       // a new day of figures, not the daily re-save that only moves the "last checked" time
       if(!live){ if(days.length && st.latest && st.latest > days[days.length-1].date) $("newFig").hidden = false; return; }
       if(meta && st.dataAt && st.dataAt > (meta.checkedAt || "")){
-        const was = meta.checkedAt; useData(await getJSON("data.json"));
+        const was = meta.checkedAt; useData(await getJSON("data/data.json"));
         if(meta.checkedAt !== was){ renderAll(); loadExtras(); }   // a saved or lagging copy: nothing new to draw
       }
     }catch(e){ /* try again next time */ }
@@ -4059,7 +4059,7 @@ button.chip[aria-expanded="true"]{background:var(--fill2)}
       li.append(a, n, m, bar); ul.append(li);
     });
   }
-  async function loadPetitions(){ try{ extras.petitions = await getJSON("petitions.json"); }catch(e){ extras.petitions = null; } renderPetitions(); }
+  async function loadPetitions(){ try{ extras.petitions = await getJSON("data/petitions.json"); }catch(e){ extras.petitions = null; } renderPetitions(); }
 
   function renderMain(){
     sorted = days; if(!sorted.length) return;
@@ -4176,14 +4176,14 @@ button.chip[aria-expanded="true"]{background:var(--fill2)}
     if(list.length){ meta = d; days = list; }
   }
   async function loadExtras(){
-    const [g, n, pb, r, as, br] = await Promise.allSettled([getJSON("gender.json"), getJSON("nationalities.json"), getJSON("perboat.json"), getJSON("returns.json"), getJSON("asylum.json"), getJSON("boatreturns.json")]);
+    const [g, n, pb, r, as, br] = await Promise.allSettled([getJSON("data/gender.json"), getJSON("data/nationalities.json"), getJSON("data/perboat.json"), getJSON("data/returns.json"), getJSON("data/asylum.json"), getJSON("data/boatreturns.json")]);
     [() => renderWho(g.value, n.value), () => renderPerBoat(pb.value), () => renderReturns(r.value), () => renderAsylum(as.value), () => renderBoatReturns(br.value)].forEach(f => { try{ f(); }catch(e){} });   // one odd file doesn't stop the other boxes
   }
   async function start(){
     statusAt = Date.now();
     try{
       const early = window.__data; window.__data = null;   // started in the <head>; fetched again if that one failed
-      useData(early ? await early.catch(() => getJSON("data.json")) : await getJSON("data.json"));
+      useData(early ? await early.catch(() => getJSON("data/data.json")) : await getJSON("data/data.json"));
       if(!days.length) throw 0;
       // the saved offline copy may be old: look for newer figures at the next minute's check
       if(meta.checkedAt && Date.now() - new Date(meta.checkedAt) > 120 * MIN) statusAt = 0;
@@ -4254,7 +4254,7 @@ button.chip[aria-expanded="true"]{background:var(--fill2)}
   async function loadNews(){
     newsAt = Date.now();
     try{
-      const n = await getJSON("news.json"), box = $("news");
+      const n = await getJSON("data/news.json"), box = $("news");
       newsRep = n.reported; repChip();
       const items = (n.items || []).filter(x => x.breaking && x.url && /^https?:/.test(x.url) && Date.now() - new Date(x.published) < NEWS_MAX_H * 36e5);
       if(!items.length || store.get("newsSeen") === items[0].url){ newsOn = false; stripUpdate(); return; }

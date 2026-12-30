@@ -4,17 +4,19 @@ A one-page site showing how many people cross the English Channel in small boats
 
 ## Files
 
+Figures and other data are in `data/`, pictures in `images/`, the scripts that keep them up to date in `scripts/`, and fonts and the map library in `vendor/`. The pages stay at the top because their place is their web address, and so do `data.csv` and `og-image.png`, whose addresses are already linked to and shared.
+
 - `index.html` – the page. Today opens on the day's answer over a map of the Strait, with a strip of days to slide along: the headline, the figures and the boats all follow. In charts, orange always means people crossing, slate means a comparison, and blue is only for buttons and links
 - `privacy.html` – the Privacy Policy and Terms of Use, linked from the page footer
 - `favicon.svg` – the CC logo shown in the browser tab
 - `apple-touch-icon.png` – the icon used when someone adds the site to their iPhone home screen
-- `logo-badge.png` – the full Channel Crossings badge, for your X profile and elsewhere
+- `images/logo-badge.png` – the full Channel Crossings badge, for your X profile and elsewhere
 - `og-image.png` – the preview picture X shows when someone shares the link; redrawn whenever new figures are published
 - `scripts/og_image.py` – draws `og-image.png`
-- `data.json` – the full daily history, loaded by the homepage
-- `recent.json` – the last 90 days and totals, used by the embed widget
-- `status.json` – a tiny heartbeat written at every check, so open pages know when the site last looked and when to fetch new figures
-- `gender.json`, `nationalities.json`, `perboat.json`, `returns.json`, `petitions.json` – sex and age, nationalities, people per boat, UK–France returns and related petitions, all gathered automatically by `scripts/extras.py`
+- `data/data.json` – the full daily history, loaded by the homepage
+- `data/recent.json` – the last 90 days and totals, used by the embed widget
+- `data/status.json` – a tiny heartbeat written at every check, so open pages know when the site last looked and when to fetch new figures
+- `data/gender.json`, `data/nationalities.json`, `data/perboat.json`, `data/returns.json`, `data/petitions.json` – sex and age, nationalities, people per boat, UK–France returns and related petitions, all gathered automatically by `scripts/extras.py`
 - `requirements.txt` – the Python packages the update job installs
 - `data.csv` – the same daily figures as a spreadsheet download, linked from the footer
 - `how-it-works.html` – where the figures come from
@@ -24,15 +26,15 @@ A one-page site showing how many people cross the English Channel in small boats
 - `404.html` – shown for any address that doesn't exist (including the retired beta, classic and Beach Radar pages); sends visitors to the homepage
 - `sw.js` – offline mode: keeps a copy of the site on visitors' devices
 - `robots.txt`, `sitemap.xml` – help search engines find and index the site
-- `week-card.png` – the "Week in numbers" picture, redrawn daily for the last full week
-- `manifest.webmanifest`, `icon-192.png`, `icon-512.png` – let visitors add the site to their home screen as an app
+- `images/week-card.png` – the "Week in numbers" picture, redrawn daily for the last full week
+- `manifest.webmanifest`, `images/icon-192.png`, `images/icon-512.png` – let visitors add the site to their home screen as an app
 - Report Channel Crossing (the eye button) is a private form sent through Web3Forms; the access key `RS_KEY` in `index.html` decides which inbox reports go to
 - `vendor/inter/`, `vendor/inter-tight/` – the Inter and Inter Tight fonts (SIL Open Font License), used on every device: Inter for text, Inter Tight for headings and big figures
-- `scripts/update.py` – fetches the latest figures from GOV.UK and updates `data.json`
-- `scripts/news.py`, `news.json`, `.github/workflows/news.yml` – breaking news about small boats from UK news feeds, every 15 minutes (create `news-override.json` to hide or pin a story)
-- `scripts/build-towns.js`, `towns.json` – the extra town names on the homepage map (GeoNames, CC BY 4.0), shown more as you zoom in; rebuilt by hand, not on a schedule
-- `scripts/facebook.py`, `fb.json` – posts each day's figures to the Facebook Page once they're published (needs the `FB_PAGE_ID` and `FB_PAGE_TOKEN` secrets; `fb.json` remembers the last day posted)
-- `scripts/vessels.py`, `vessels.json` – every 15 minutes, the positions of lifeboats, Border Force, navy ships and rescue aircraft in the Strait from live AIS, drawn on the map (needs the free `AISSTREAM_KEY` secret from [aisstream.io](https://aisstream.io/))
+- `scripts/update.py` – fetches the latest figures from GOV.UK and updates `data/data.json`
+- `scripts/news.py`, `data/news.json`, `.github/workflows/news.yml` – breaking news about small boats from UK news feeds, every 15 minutes (create `data/news-override.json` to hide or pin a story)
+- `scripts/build-towns.js`, `data/towns.json` – the extra town names on the homepage map (GeoNames, CC BY 4.0), shown more as you zoom in; rebuilt by hand, not on a schedule
+- `scripts/facebook.py`, `data/fb.json` – posts each day's figures to the Facebook Page once they're published (needs the `FB_PAGE_ID` and `FB_PAGE_TOKEN` secrets; `data/fb.json` remembers the last day posted)
+- `scripts/vessels.py`, `data/vessels.json` – every 15 minutes, the positions of lifeboats, Border Force, navy ships and rescue aircraft in the Strait from live AIS, drawn on the map (needs the free `AISSTREAM_KEY` secret from [aisstream.io](https://aisstream.io/))
 - `scripts/tg_login.py` – run once by hand to make the `TG_SESSION` secret; with `TG_API_ID`, `TG_API_HASH` and `TG_SESSION` set, `news.py` reads the live sightings channels through Telegram's API
 - `.github/workflows/vessels.yml` – runs `scripts/vessels.py` every 15 minutes
 - `3c699a48e42e6f3a4c6573138dd6fc80.txt` – the IndexNow key; `update.py` pings search engines with it when new figures arrive, so keep it

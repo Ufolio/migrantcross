@@ -17,7 +17,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-STATE = ROOT / "fb.json"
+STATE = ROOT / "data" / "fb.json"
 GRAPH = "https://graph.facebook.com/v25.0"      # supported until July 2028
 SITE = "https://channelcrossings.world"
 MAX_DAYS = 7                                     # never post a backlog older than a week
@@ -68,7 +68,7 @@ def main():
     if not page or not token:
         print("Facebook: not set up (FB_PAGE_ID and FB_PAGE_TOKEN secrets), skipping")
         return
-    days = json.loads((ROOT / "data.json").read_text())["days"]
+    days = json.loads((ROOT / "data" / "data.json").read_text())["days"]
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     posted = state.get("lastPosted") or ""
     latest = days[-1]["date"]
@@ -101,7 +101,7 @@ def main():
 
 if __name__ == "__main__":
     if "--preview" in sys.argv:              # show the caption without posting: python scripts/facebook.py --preview
-        d = json.loads((ROOT / "data.json").read_text())["days"]
+        d = json.loads((ROOT / "data" / "data.json").read_text())["days"]
         print(caption(d, d[-1:]))
     else:
         main()

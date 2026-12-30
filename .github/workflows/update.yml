@@ -36,10 +36,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json recent.json data.csv og-image.png week-card.png index.html sitemap.xml gender.json nationalities.json natyears.json asylum.json boatreturns.json perboat.json returns.json petitions.json status.json
+          git add data data.csv og-image.png images/week-card.png index.html sitemap.xml
           git diff --cached --quiet && exit 0
           # status.json changes on every check; the message says whether anything else did
-          if git diff --cached --name-only | grep -qv '^status.json$'; then msg="Update crossing figures"; else msg="Checked for new figures"; fi
+          if git diff --cached --name-only | grep -qv '^data/status.json$'; then msg="Update crossing figures"; else msg="Checked for new figures"; fi
           git commit -m "$msg"
           for i in 1 2 3; do git pull --rebase && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done
           exit 1   # three failed pushes fail the step instead of passing silently
@@ -54,8 +54,8 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: |
           python scripts/facebook.py
-          [ -f fb.json ] || exit 0
-          git add fb.json
+          [ -f data/fb.json ] || exit 0
+          git add data/fb.json
           git diff --cached --quiet && exit 0
           git commit -m "Posted the latest figures to Facebook"
           for i in 1 2 3; do git pull --rebase && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done

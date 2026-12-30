@@ -8,12 +8,12 @@ Two sources, both provisional Home Office data:
   2. The "last 7 days" page, updated every day.
 The 7-day page wins where the two overlap, because it is newer.
 
-Outputs (see publish()):
+Outputs (see publish()); the .json files are in data/:
   data.json    full daily history, loaded by the homepage
   recent.json  last 90 days plus totals: tiny, for the embed widget
   data.csv     the full history as a spreadsheet download
   index.html   an up-to-date description, link-preview picture and dataset dates for Google
-  og-image.png link preview picture; week-card.png weekly summary picture
+  og-image.png link preview picture; images/week-card.png weekly summary picture
   gender.json, nationalities.json, natyears.json, asylum.json, boatreturns.json, perboat.json, returns.json, petitions.json: see scripts/extras.py
   status.json  tiny heartbeat the page polls: when we last checked, and which build of the figures is current
 """
@@ -25,7 +25,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data.json"
+DATA = ROOT / "data" / "data.json"
 PUB = "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats"
 LAST7 = PUB + "/migrants-detected-crossing-the-english-channel-in-small-boats-last-7-days"
 HEADERS = {"User-Agent": "channel-crossings-tracker (GitHub Action)"}
@@ -328,7 +328,7 @@ def publish(data):
         + ',\n "days": ' + dump_days(ordered) + "\n}\n"
     )
     recent = recent_view(data)
-    (ROOT / "recent.json").write_text(json.dumps(recent, separators=(",", ":")) + "\n")
+    (ROOT / "data" / "recent.json").write_text(json.dumps(recent, separators=(",", ":")) + "\n")
     write_csv(ordered)
     update_page(data, recent)
     write_sitemap(ordered[-1]["date"])
@@ -338,7 +338,7 @@ def publish(data):
         from og_image import draw, draw_week
         draw(data)
         draw_week(data)
-        print("Saved og-image.png and week-card.png")
+        print("Saved og-image.png and images/week-card.png")
     except Exception as e:  # noqa: BLE001 - the pictures are optional
         print("Pictures skipped:", e)
 
@@ -347,7 +347,7 @@ def write_status(data, now):
     """The heartbeat: written on every check (even when nothing changed) so the page can say when we last
     looked, and can fetch the full figures only when dataAt moves past the copy it already holds."""
     days = data.get("days") or []
-    (ROOT / "status.json").write_text(json.dumps({
+    (ROOT / "data" / "status.json").write_text(json.dumps({
         "checkedAt": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "dataAt": data.get("checkedAt"),
         "latest": days[-1]["date"] if days else None,

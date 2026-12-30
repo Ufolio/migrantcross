@@ -1,4 +1,4 @@
-"""Extra data for the dashboard, gathered by the daily update.
+"""Extra data for the dashboard, gathered by the daily update and saved in data/.
 
   gender.json        small boat arrivals by sex and age (Home Office quarterly dataset)
   nationalities.json small boat arrivals by nationality (the same quarterly dataset)
@@ -20,6 +20,7 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"   # every file made here goes in data/
 H = {"User-Agent": "channel-crossings-tracker (GitHub Action)"}
 
 
@@ -27,13 +28,13 @@ def save(name, obj):
     """Write via a temporary file: update_all() carries on after a failure, so a half-written file would be published.
     Nothing is written when only updatedAt would change (the page doesn't use it), so a quiet day adds no noise."""
     try:
-        if {**json.loads((ROOT / name).read_text()), "updatedAt": obj.get("updatedAt")} == obj:
+        if {**json.loads((DATA / name).read_text()), "updatedAt": obj.get("updatedAt")} == obj:
             return
     except (OSError, ValueError, TypeError):
         pass
-    tmp = ROOT / (name + ".tmp")
+    tmp = DATA / (name + ".tmp")
     tmp.write_text(json.dumps(obj, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    os.replace(tmp, ROOT / name)
+    os.replace(tmp, DATA / name)
 
 
 def now_iso():
@@ -67,7 +68,7 @@ def workbook():
 
 
 def unchanged(name, url):
-    f = ROOT / name
+    f = DATA / name
     return f.exists() and json.loads(f.read_text()).get("source") == url
 
 
@@ -531,4 +532,4 @@ def update_all(days=None):
 
 
 if __name__ == "__main__":        # run the extras on their own: python scripts/extras.py
-    update_all(json.loads((ROOT / "data.json").read_text())["days"])
+    update_all(json.loads((DATA / "data.json").read_text())["days"])

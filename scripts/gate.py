@@ -22,7 +22,7 @@ START_HOUR = 12          # noon UK time: checks, and the page's "New figures inc
 
 def latest_held():
     try:
-        return json.loads((ROOT / "status.json").read_text()).get("latest") or ""
+        return json.loads((ROOT / "data" / "status.json").read_text()).get("latest") or ""
     except (OSError, ValueError):
         return ""
 

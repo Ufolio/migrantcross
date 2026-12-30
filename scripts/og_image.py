@@ -65,7 +65,7 @@ def draw(data, out=ROOT / "og-image.png"):
     g = ImageDraw.Draw(img)
 
     # Badge on the left
-    badge_path = ROOT / "logo-badge.png"
+    badge_path = ROOT / "images" / "logo-badge.png"
     if badge_path.exists():
         badge = Image.open(badge_path).convert("RGB").resize((430, 430), Image.LANCZOS)
         mask = Image.new("L", (430, 430), 0)
@@ -94,7 +94,7 @@ def draw(data, out=ROOT / "og-image.png"):
     save(img, out)
 
 
-def draw_week(data, out=ROOT / "week-card.png"):
+def draw_week(data, out=ROOT / "images" / "week-card.png"):
     """week-card.png: 'Week in numbers' for the last complete Monday-to-Sunday week."""
 
     days = sorted(data.get("days", []), key=lambda d: d["date"])
@@ -114,7 +114,7 @@ def draw_week(data, out=ROOT / "week-card.png"):
     W2, H2 = 1200, 675
     img = Image.new("RGB", (W2, H2), BLUE)
     g = ImageDraw.Draw(img)
-    badge_path = ROOT / "logo-badge.png"
+    badge_path = ROOT / "images" / "logo-badge.png"
     if badge_path.exists():
         badge = Image.open(badge_path).convert("RGB").resize((120, 120), Image.LANCZOS)
         mask = Image.new("L", (120, 120), 0)
@@ -156,5 +156,5 @@ def draw_week(data, out=ROOT / "week-card.png"):
 if __name__ == "__main__":
     import json
 
-    draw(json.loads((ROOT / "data.json").read_text()))
+    draw(json.loads((ROOT / "data" / "data.json").read_text()))
     print("Saved og-image.png")

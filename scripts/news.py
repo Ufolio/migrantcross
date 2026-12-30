@@ -3,13 +3,13 @@
 Runs every 15 minutes from .github/workflows/news.yml. Reads the public news feeds of a few
 UK outlets, keeps breaking stories (last 3 hours) about small boats, the Channel,
 migration or UK politics (Dan, 2 Oct 2026: "anything to do with political news ...
-migration, the boats ... can show"), and writes news.json. It also notes the newest story from
+migration, the boats ... can show"), and writes data/news.json. It also notes the newest story from
 today saying boats are crossing the Channel today ("reported"), which the site shows as a
 "Crossings reported today" chip until the Home Office figures for the day are out. Every feed is optional: if one
 is down or changes, the others still work.
 
 To change what's shown, edit FEEDS, POLITICS_FEEDS, STRONG, BLOCK or MAX_AGE_HOURS below.
-To pin or hide a story by hand, edit news-override.json (see the bottom of this file).
+To pin or hide a story by hand, edit data/news-override.json (see the bottom of this file).
 """
 import json
 import os
@@ -22,8 +22,8 @@ from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "news.json"
-OVERRIDE = ROOT / "news-override.json"
+OUT = ROOT / "data" / "news.json"
+OVERRIDE = ROOT / "data" / "news-override.json"
 HEADERS = {"User-Agent": "channel-crossings-news (GitHub Action; channelcrossings.world)"}
 MAX_AGE_HOURS = 3          # breaking news only: older stories are dropped
 

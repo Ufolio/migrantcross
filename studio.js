@@ -523,7 +523,7 @@
   const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"], cap = s => s[0].toUpperCase() + s.slice(1);
   const ASK = {id:"ask", title:"", forms:[]}, askQ = {text:store.get("ask") || "", form:null};
   let asylum = null, boatRet = null, natYears = null, askExtra = null;
-  const askReady = () => askExtra || (askExtra = Promise.allSettled([getJSON("asylum.json"), getJSON("boatreturns.json"), getJSON("natyears.json")]).then(([a, b, n]) => {
+  const askReady = () => askExtra || (askExtra = Promise.allSettled([getJSON("data/asylum.json"), getJSON("data/boatreturns.json"), getJSON("data/natyears.json")]).then(([a, b, n]) => {
     asylum = a.value || null; boatRet = b.value || null; natYears = n.value && n.value.nats ? n.value : null; }));
   const cardById = id => id === "ask" ? ASK : CARDS.find(c => c.id === id);
   const mOf = (rows, m) => { const p = sum(rows, r => r.migrants), b = sum(rows, r => r.boats); return m === "boats" ? b : m === "perboat" ? (b ? p / b : null) : p; };
@@ -1097,7 +1097,7 @@
   const lockBox = document.createElement("div"); lockBox.className = "st-lock";
   // behind the offer, a blurred picture of Studio: never the charts themselves, which only an unlocked account gets
   const peek = document.createElement("div"); peek.className = "st-peek"; peek.setAttribute("aria-hidden", "true");
-  const peekPic = () => '<img src="studio-peek-' + (isDark() ? "dark" : "light") + '.webp" alt="" width="464" height="550" decoding="async">';
+  const peekPic = () => '<img src="images/studio-peek-' + (isDark() ? "dark" : "light") + '.webp" alt="" width="464" height="550" decoding="async">';
   const acctLine = document.createElement("p"); acctLine.className = "st-acct";
   // the offer starts just under the bar at the top, wherever the site notice above it leaves that bar
   function placeLock(){ const r = document.querySelector(".top-row"); if(r && lockBox.isConnected) lockBox.style.paddingTop = Math.round(r.getBoundingClientRect().bottom + (innerWidth < 720 ? 10 : 18)) + "px"; }
@@ -1154,12 +1154,12 @@
   wrap.innerHTML = shell();
   setLocked(locked);
   arrivals();
-  Promise.resolve(window.__data || getJSON("data.json")).catch(() => getJSON("data.json")).then(j => {
+  Promise.resolve(window.__data || getJSON("data/data.json")).catch(() => getJSON("data/data.json")).then(j => {
     D = j.days || [];
     last = D.length ? D[D.length - 1].date : null; drawAll();
     if(askQ.text) ask(askQ.text);
   }).catch(() => { wrap.querySelectorAll("[data-chart]").forEach(c => c.innerHTML = '<p class="st-note">The figures couldn’t be loaded. Check your connection and try again.</p>'); });
-  Promise.allSettled([getJSON("gender.json"), getJSON("nationalities.json"), getJSON("returns.json"), getJSON("perboat.json")]).then(([g, n, r, b]) => {
+  Promise.allSettled([getJSON("data/gender.json"), getJSON("data/nationalities.json"), getJSON("data/returns.json"), getJSON("data/perboat.json")]).then(([g, n, r, b]) => {
     gender = g.value || null; nats = n.value || null; rets = r.value || null; perBoat = b.value && b.value.years && b.value.years.length ? b.value : null; const T = theme(); if(D.length && !locked){ CARDS.filter(c => c.people).forEach(c => drawCard(c, T)); drawHero(); drawAsk(T); }
   });
 

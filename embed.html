@@ -46,7 +46,7 @@ a.card{display:flex;flex-direction:column;justify-content:space-between;height:1
   var $ = function(id){ return document.getElementById(id); };
   var fmt = function(n){ return Number(n).toLocaleString("en-GB"); };
   try{
-    var data = await (await fetch("recent.json", {cache:"no-cache"})).json();
+    var data = await (await fetch("data/recent.json", {cache:"no-cache"})).json();
     var days = data.days, last = days[days.length-1], yr = last.date.slice(0,4);
     var when = new Date(last.date + "T00:00:00Z").toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short", timeZone:"UTC"});
     $("n").textContent = fmt(last.migrants);
