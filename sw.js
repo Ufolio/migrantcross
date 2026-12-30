@@ -1,10 +1,10 @@
 /* Channel Crossings offline mode.
-   Pages, figures and the site's own scripts and styles (studio.js, studio.css): fetched fresh from the
+   Pages, figures and the site's own scripts and styles: fetched fresh from the
    network first, with the saved copy used when there is no connection or the network is very slow (the
    page then looks for newer figures by itself a minute later). Fetching them fresh keeps a new page from
    running with last week's script. Icons, fonts and vendor/ files: served from the saved copy straight
-   away and refreshed in the background. Other sites (weather, map, Studio's worker) are never touched. */
-const CACHE = "cc-v38";
+   away and refreshed in the background. Other sites (weather, map) are never touched. */
+const CACHE = "cc-v39";
 const CORE = [
   "./", "index.html", "how-it-works.html", "privacy.html",
   "favicon.svg", "manifest.webmanifest", "images/icon-192.png", "apple-touch-icon.png",
@@ -33,8 +33,8 @@ const save = (request, response) => caches.open(CACHE).then(c => c.put(request, 
 
 function networkFirst(event) {
   const request = event.request, nav = request.mode === "navigate";
-  // a page is saved under its address without the query, so a Stripe return (?cs=) or an emailed sign-in link (?signin=)
-  // is never kept on the device, and each new query doesn't add another copy of the page
+  // a page is saved under its address without the query, so each new query
+  // doesn't add another copy of the page
   const key = nav ? request.url.split(/[?#]/)[0] : request;
   const saved = () => caches.match(key, {ignoreSearch: true}).then(hit => hit || (nav ? caches.match("index.html") : undefined));
   const got = fetch(request, {cache: "no-cache"}).then(response => ({response, copy: keep(response) ? response.clone() : null}));
