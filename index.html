@@ -1983,7 +1983,7 @@ button.chip[aria-expanded="true"]{background:var(--fill2)}
 </footer>
 
 <!-- on touch screens the map never moves, so its pieces are placed flat: no extra GPU layer for every place name, and lighter frames.
-     With a mouse it can be dragged, so it keeps Leaflet's GPU transforms for smooth panning -->
+     On computers it glides a little to make room for a card, so it keeps Leaflet's GPU transforms -->
 <script>window.L_DISABLE_3D = matchMedia("(hover: none)").matches;</script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script>
@@ -2121,11 +2121,11 @@ button.chip[aria-expanded="true"]{background:var(--fill2)}
   // Every name the map can show, biggest first: countries and seas, the towns above, then some 2,500 more from towns.json
   // (GeoNames; scripts/build-towns.js), which come in as you zoom: rank 1 always, rank 5 only close in
   let places = AREAS.map(([name, lat, lon, kind]) => ({name, lat, lon, rank:0, kind:"area " + kind})).concat(TOWNS.map(([name, lat, lon, rank, kind]) => ({name, lat, lon, rank, kind})));
-  // With a mouse the map can be dragged around, within the wide view; it doesn't zoom, so the page always scrolls.
-  // On touch screens it stays put, so a finger on the map still scrolls the page
+  // The map can't be dragged or zoomed: it stays on the strait, and the page always scrolls.
+  // It only moves by itself, to make room for an opened card, and glides back when that closes (settle)
   const touchOnly = matchMedia("(hover: none)").matches, coarse = matchMedia("(pointer:coarse)");   // coarse: read live, as tablets can gain a mouse
   const LM = window.L ? L.map("lmap", {attributionControl:false, zoomControl:false, zoomSnap:0, scrollWheelZoom:false, keyboard:false, boxZoom:false,
-    dragging:!touchOnly, inertia:true, maxBoundsViscosity:.85, touchZoom:false, doubleClickZoom:false, maxBounds:WIDE, maxZoom:12}) : null;
+    dragging:false, touchZoom:false, doubleClickZoom:false, maxBounds:WIDE, maxZoom:12}) : null;
   let heat, rainC, flow, wxPane, boatK = 1, coverPx = [];   // coverPx: where the title, buttons and figures sit on the map (placeTowns)
   let wx = null, wxFailed = false;   // the latest conditions in the Dover Strait (loadWeather)
   if(LM){
@@ -2335,7 +2335,7 @@ button.chip[aria-expanded="true"]{background:var(--fill2)}
     // a clicked card stays open while the map moves beneath the pointer, until the map or another boat is clicked
     if(stuck && stuck !== layer) stuck.closeTooltip();
     stuck = layer; layer.off("mouseout", layer.closeTooltip, layer);
-    layer.once("tooltipclose", () => { layer.on("mouseout", layer.closeTooltip, layer); if(stuck === layer) stuck = null; });
+    layer.once("tooltipclose", () => { layer.on("mouseout", layer.closeTooltip, layer); if(stuck === layer) stuck = null; settle(); });
     LM.once("click", () => layer.closeTooltip());
     layer.openTooltip();
     requestAnimationFrame(() => {
@@ -2350,12 +2350,13 @@ button.chip[aria-expanded="true"]{background:var(--fill2)}
   }
   const ctlBottom = () => wideNow() ? 70 : 8;   // on computers the bar at the top sits over the map
   // The strait sits in the middle of the open part of the map: right of the words and above the strip on computers
-  function frameStrait(){
+  function frameStrait(glide){
     if(!LM || !hero.clientWidth) return;   // hidden behind another page: there's nothing to centre it in
     const p = LM.latLngToContainerPoint(STRAIT), W = hero.clientWidth, H = hero.clientHeight, w = wideNow();
     const dx = p.x - (w ? W * .69 : W / 2), dy = p.y - (w ? (ctlBottom() + $("days").offsetTop) / 2 : H / 2);
-    if(Math.abs(dx) > 8 || Math.abs(dy) > 8) LM.panBy([dx, dy], {animate:false});
+    if(Math.abs(dx) > 8 || Math.abs(dy) > 8) LM.panBy([dx, dy], {animate:!!glide && !reduced, duration:.35});
   }
+  const settle = () => setTimeout(() => { if(!stuck && !(LM._popup && LM.hasLayer(LM._popup))) frameStrait(true); }, 60);   // unless another card opened straight after
 
   // Just off the beaches boats leave from, and off the Kent coast (map units; every point checked to be at sea)
   const LAUNCH = [[851.0, 269.7], [738.4, 304.5], [545.6, 362.3], [489.3, 416.9], [458.7, 526.9], [442.8, 568.7], [445.2, 635.6]], LANDING = [[389.7, 150.5], [340.0, 248.2], [252.6, 285.8], [202.8, 298.4], [161.4, 408.4]];
@@ -2586,7 +2587,11 @@ button.chip[aria-expanded="true"]{background:var(--fill2)}
     if(x + w > hr.width - 8) x -= w + 32;
     box.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
   }
-  if(LM) LM.on("popupclose", () => { if(!$("amSheet").hidden) return; ptAt = null; if(pin) pin.remove(); });
+  if(LM) LM.on("popupclose", () => { settle(); if(!$("amSheet").hidden) return; ptAt = null; if(pin) pin.remove(); });
+  // Escape, or a click anywhere off the map, puts an open reading or card away
+  const clearCards = () => { if(!LM) return; LM.closePopup(); if(stuck) stuck.closeTooltip(); };
+  addEventListener("keydown", e => { if(e.key === "Escape") clearCards(); });
+  document.addEventListener("click", e => { if(!e.target.closest("#lmap")) clearCards(); });
   function closeSheet(){ $("amSheet").hidden = true; ptAt = null; if(pin) pin.remove(); }
   $("amSheetX").addEventListener("click", e => { e.stopPropagation(); closeSheet(); });
   addEventListener("keydown", e => { if(e.key === "Escape" && !$("amSheet").hidden){ e.stopImmediatePropagation(); closeSheet(); } }, true);
