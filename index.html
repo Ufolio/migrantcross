@@ -89,10 +89,11 @@ h1,h2,.lt-title,.inline-title,.hq-t{font-family:"Inter Tight",Inter,"Helvetica N
 /* ------------------------------------------------------------ tokens (Apple system colours) */
 :root{
   color-scheme:light;
-  --bg:#F2F2F7; --card:#FFFFFF; --card2:#F7F7FA; --fill:rgba(118,118,128,.12); --fill2:rgba(118,118,128,.2);
+  --bg:#F2F2F7; --card:rgba(255,255,255,.82); --card2:rgba(247,247,250,.72); --fill:rgba(118,118,128,.12); --fill2:rgba(118,118,128,.2);
   --label:#000; --label2:rgba(60,60,67,.72); --label3:rgba(60,60,67,.36); --sep:rgba(60,60,67,.18);
   --blue:#007AFF; --green:#34C759; --green-t:#248A3D; --orange:#FF9500; --red:#FF3B30; --red-t:#D70015; --indigo:#5856D6; --teal:#30B0C7; --pink:#FF2D55;
-  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.07); --glare:rgba(0,122,255,.05); --sea3:#1B64A8; --cloud:#E3E8EF; --cloud-edge:#AEB7C4;
+  --shadow:0 1px 1px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06), 0 24px 48px rgba(0,0,0,.04); --glare:rgba(0,122,255,.06); --sea3:#1B64A8; --cloud:#E3E8EF; --cloud-edge:#AEB7C4;
+  --material:rgba(255,255,255,.72); --material-heavy:rgba(255,255,255,.88);
   --seg-on:#FFFFFF; --orange-t:#C93400; --heat1:#D3DBE5; --heat2:#9FB1C6; --heat3:#6681A2; --heat4:#2F4B6E;   /* pressed button, orange text, the four shades of the year in squares */
   --age1:#CDD1DB; --age2:#A9AFBF; --age3:#868DA2; --age4:#636A84;
   --viz1:#2F4B6E; --viz1b:#7590B1; --viz2:#A8763C; --viz2b:#C9A06A; --viz3:#4D7A82; --viz4:#8F4F5E;   /* the graphs: a sober palette of slate navy, ochre, teal and rose */   /* the age bands in Who Is Crossing, youngest lightest */
@@ -101,20 +102,39 @@ h1,h2,.lt-title,.inline-title,.hq-t{font-family:"Inter Tight",Inter,"Helvetica N
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   color-scheme:dark;
-  --bg:#000; --card:#1C1C1E; --card2:#232326; --fill:rgba(118,118,128,.24); --fill2:rgba(118,118,128,.32);
+  --bg:#000; --card:rgba(28,28,30,.78); --card2:rgba(35,35,38,.68); --fill:rgba(118,118,128,.24); --fill2:rgba(118,118,128,.32);
   --label:#fff; --label2:rgba(235,235,245,.62); --label3:rgba(235,235,245,.3); --sep:rgba(84,84,88,.55);
   --blue:#0A84FF; --green:#30D158; --green-t:#30D158; --orange:#FF9F0A; --red:#FF453A; --red-t:#FF453A; --indigo:#5E5CE6; --teal:#40C8E0; --pink:#FF375F;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.45); --glare:rgba(255,255,255,.075); --sea3:#061A30; --cloud:#C7C7CC; --cloud-edge:rgba(255,255,255,0);
+  --shadow:0 1px 1px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.4), 0 32px 64px rgba(0,0,0,.3); --glare:rgba(255,255,255,.08);
+  --material:rgba(28,28,30,.65); --material-heavy:rgba(28,28,30,.82); --sea3:#061A30; --cloud:#C7C7CC; --cloud-edge:rgba(255,255,255,0);
   --seg-on:#636366; --orange-t:#FF9F0A; --heat1:#26364A; --heat2:#3B5472; --heat3:#5E7FA6; --heat4:#9DB6D3;
   --age1:#4C546B; --age2:#6B738B; --age3:#9097AE; --age4:#B7BCCB;
   --viz1:#8BA6C7; --viz1b:#58779C; --viz2:#CFA46E; --viz2b:#9A6F3E; --viz3:#86B2B8; --viz4:#C4909C;
 }}
+
+/* Premium materials & polish */
+.card, section.card, .panel, .wx-pop, .lx-pop, .info-pop, .seg, nav, .bar {
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  background: var(--material, var(--card));
+  border: 0.5px solid color-mix(in srgb, var(--label) 8%, transparent);
+  box-shadow: var(--shadow);
+  transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s, background .2s;
+}
+.card:hover, section.card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 16px 40px rgba(0,0,0,.08);
+}
+h1, .lt-title, .hq-t { letter-spacing: -.02em; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#000; --card:#1C1C1E; --card2:#232326; --fill:rgba(118,118,128,.24); --fill2:rgba(118,118,128,.32);
+  --bg:#000; --card:rgba(28,28,30,.78); --card2:rgba(35,35,38,.68); --fill:rgba(118,118,128,.24); --fill2:rgba(118,118,128,.32);
   --label:#fff; --label2:rgba(235,235,245,.62); --label3:rgba(235,235,245,.3); --sep:rgba(84,84,88,.55);
   --blue:#0A84FF; --green:#30D158; --green-t:#30D158; --orange:#FF9F0A; --red:#FF453A; --red-t:#FF453A; --indigo:#5E5CE6; --teal:#40C8E0; --pink:#FF375F;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.45); --glare:rgba(255,255,255,.075); --sea3:#061A30; --cloud:#C7C7CC; --cloud-edge:rgba(255,255,255,0);
+  --shadow:0 1px 1px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.4), 0 32px 64px rgba(0,0,0,.3); --glare:rgba(255,255,255,.08);
+  --material:rgba(28,28,30,.65); --material-heavy:rgba(28,28,30,.82); --sea3:#061A30; --cloud:#C7C7CC; --cloud-edge:rgba(255,255,255,0);
   --seg-on:#636366; --orange-t:#FF9F0A; --heat1:#26364A; --heat2:#3B5472; --heat3:#5E7FA6; --heat4:#9DB6D3;
   --age1:#4C546B; --age2:#6B738B; --age3:#9097AE; --age4:#B7BCCB;
   --viz1:#8BA6C7; --viz1b:#58779C; --viz2:#CFA46E; --viz2b:#9A6F3E; --viz3:#86B2B8; --viz4:#C4909C;
@@ -4496,3 +4516,4 @@ if("serviceWorker" in navigator){ addEventListener("load", () => navigator.servi
 </script>
 </body>
 </html>
+
