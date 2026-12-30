@@ -113,7 +113,7 @@ h1,h2,.lt-title,.inline-title,.hq-t{font-family:"Inter Tight",Inter,"Helvetica N
 }}
 
 /* Premium materials & polish */
-.card, section.card, .panel, .wx-pop, .lx-pop, .info-pop, .seg, nav, .bar {
+.card, section.card, .panel, .wx-pop, .lx-pop, .info-pop, .seg {
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   background: var(--material, var(--card));
@@ -1197,7 +1197,7 @@ body::before{content:"";position:fixed;z-index:-1;left:-10vw;right:-10vw;top:-20
   background:radial-gradient(55% 55% at 18% 18%,var(--amb1),transparent 70%),radial-gradient(40% 45% at 92% 6%,var(--amb2),transparent 72%),radial-gradient(60% 50% at 62% 48%,var(--amb3),transparent 75%)}
 
 /* ------------------------------------------------------------ the bar at the top: logo, the tabs, the round buttons */
-body .top-row{position:sticky;top:0;z-index:49;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;
+body .top-row{position:sticky;top:0;z-index:49;display:grid;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:none!important;box-shadow:none!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;
   padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right,0px)) 10px var(--gut);margin:calc(0px - env(safe-area-inset-top,0px)) auto 0;pointer-events:none}
 /* (the notice above already clears the notch, so at rest the bar's own room for it tucks up under the notice; stuck at the top, it has it again) */
 body .top-row > *{position:relative;z-index:1}
