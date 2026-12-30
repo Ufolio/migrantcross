@@ -4,7 +4,7 @@ A one-page site showing how many people cross the English Channel in small boats
 
 ## Files
 
-- `index.html` – the page
+- `index.html` – the page. Today opens on the day's answer over a map of the Strait, with a strip of days to slide along: the headline, the figures and the boats all follow. In charts, orange always means people crossing, slate means a comparison, and blue is only for buttons and links
 - `privacy.html` – the Privacy Policy and Terms of Use, linked from the page footer
 - `favicon.svg` – the CC logo shown in the browser tab
 - `apple-touch-icon.png` – the icon used when someone adds the site to their iPhone home screen

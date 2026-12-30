@@ -267,14 +267,24 @@ def update_page(data, recent):
     # The lines under the title and the big number, written as the page's script writes them, so Google and other
     # readers find the latest figures in the page itself, not only after the script has run
     d = date.fromisoformat(latest)
-    long = f"{d.strftime('%A')}, {d.day} {d.strftime('%B')} {d.year}"
+    long = f"{d.strftime('%A')} {d.day} {d.strftime('%B')} {d.year}"
     boats = last["boats"]
-    # the day as a calendar tile, with "N people crossed" or "No crossings detected" beside it
-    html = re.sub(r'(id="hqMon">)[^<]*', lambda m: m.group(1) + d.strftime("%b"), html, count=1)
-    html = re.sub(r'(id="hqDay">)[^<]*', lambda m: m.group(1) + str(d.day), html, count=1)
     html = re.sub(r'(id="heroNum">)[^<]*', lambda m: m.group(1) + (f"{n:,}" if n else ""), html, count=1)
     html = re.sub(r'(id="hqT">)[^<]*', lambda m: m.group(1) + ((" person detected" if n == 1 else " people detected") if n else "No crossings detected"), html, count=1)
-    html = re.sub(r'(id="heroSub">)[^<]*', lambda m: m.group(1) + long + (f" · {boats:,}&nbsp;boat{'' if boats == 1 else 's'}" if n else ""), html, count=1)
+    html = re.sub(r'(id="heroSub">)[^<]*', lambda m: m.group(1) + long, html, count=1)
+    # the sentence under the number: how many boats, or when the last crossings were
+    def count(k, one, many):
+        return f"{k:,} {one if k == 1 else many}"
+    before = next((x for x in reversed(data["days"]) if x["migrants"]), None)
+    if n:
+        line = f"They came in {count(boats, 'boat', 'boats')}" + (f", about {int(n / boats + .5):,} people in each" if boats > 1 else "") + "."
+    elif before:
+        b = date.fromisoformat(before["date"])
+        line = (f"The last crossings were on {b.day} {b.strftime('%B')}, when {count(before['migrants'], 'person', 'people')} "
+                f"came in {count(before['boats'], 'boat', 'boats')}.")
+    else:
+        line = "&nbsp;"
+    html = re.sub(r'(id="heroLine">)[^<]*', lambda m: m.group(1) + line, html, count=1)
     sr = (f"{n:,} {'person' if n == 1 else 'people'} crossed in {boats:,} small boat{'' if boats == 1 else 's'} on {long}"
           if n else f"No crossings detected for {long}")
     html = re.sub(r'(id="heroSr" aria-live="polite">)[^<]*', lambda m: m.group(1) + sr, html, count=1)
