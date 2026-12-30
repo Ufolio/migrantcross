@@ -31,6 +31,7 @@ Figures and other data are in `data/`, pictures in `images/`, the scripts that k
 - `scripts/update.py` – fetches the latest figures from GOV.UK and updates `data/data.json`
 - `scripts/news.py`, `data/news.json`, `.github/workflows/news.yml` – breaking news about small boats from UK news feeds, every 15 minutes (create `data/news-override.json` to hide or pin a story)
 - `scripts/build-towns.js`, `data/towns.json` – the extra town names on the homepage map (GeoNames, CC BY 4.0), shown more as you zoom in; rebuilt by hand, not on a schedule
+- `scripts/build-coast.py` – draws the coastline on the homepage map from GSHHG's full-detail shoreline (LGPL); run by hand, only if it ever needs redoing
 - `scripts/facebook.py`, `data/fb.json` – posts each day's figures to the Facebook Page once they're published (needs the `FB_PAGE_ID` and `FB_PAGE_TOKEN` secrets; `data/fb.json` remembers the last day posted)
 - `scripts/vessels.py`, `data/vessels.json` – every 15 minutes, the positions of lifeboats, Border Force, navy ships and rescue aircraft in the Strait from live AIS, drawn on the map (needs the free `AISSTREAM_KEY` secret from [aisstream.io](https://aisstream.io/))
 - `scripts/tg_login.py` – run once by hand to make the `TG_SESSION` secret; with `TG_API_ID`, `TG_API_HASH` and `TG_SESSION` set, `news.py` reads the live sightings channels through Telegram's API
