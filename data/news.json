@@ -1,6 +1,13 @@
 {
- "checkedAt": "2026-12-31T00:15:07Z",
+ "checkedAt": "2026-12-31T01:15:19Z",
  "items": [
+  {
+   "title": "BBC executive who broadcast Bob Vylan's antisemitic rant rewarded in New Year's Honours",
+   "url": "https://www.gbnews.com/news/new-years-honours-bbc-bob-vylan-antisemitic-rant-year-honours",
+   "source": "GB News",
+   "published": "2026-12-31T00:50:35Z",
+   "breaking": true
+  },
   {
    "title": "Britons spending more on energy bills ALREADY ahead of new price cap",
    "url": "https://www.gbnews.com/money/energy-bills-britons-spending-more-already-ahead-new-price-cap",
@@ -27,13 +34,6 @@
    "url": "https://www.gbnews.com/news/world/cuba-democracy-donald-trump-air-strikes",
    "source": "GB News",
    "published": "2026-12-30T22:21:40Z",
-   "breaking": true
-  },
-  {
-   "title": "Labour groups warn conversion therapy ban could criminalise lesbians who refuse to accept trans women",
-   "url": "https://www.gbnews.com/news/labour-groups-conversion-therapy-ban-criminalise-lesbians-trans-women",
-   "source": "GB News",
-   "published": "2026-12-30T21:42:53Z",
    "breaking": true
   }
  ],
