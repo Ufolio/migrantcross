@@ -55,16 +55,16 @@
    "avg": 68
   }
  ],
- "partialYear": null,
+ "partialYear": "2027",
  "last90": {
-  "people": 6349,
-  "boats": 94,
-  "avg": 68,
-  "to": "2026-12-31"
+  "people": 6185,
+  "boats": 92,
+  "avg": 67,
+  "to": "2027-01-01"
  },
  "recordMonth": {
   "month": "2026-08",
   "avg": 77
  },
- "updatedAt": "2027-01-01T18:47:40Z"
+ "updatedAt": "2027-01-02T17:18:58Z"
 }
